@@ -131,6 +131,7 @@ defmodule Comn.MixProject do
       {:gnat, "~> 1.11"},
       {:jason, "~> 1.4"},
       {:req, "~> 0.5"},
+      {:telemetry, "~> 1.3"},
       {:libgraph, "~> 0.16"},
       {:plug_crypto, "~> 2.0"},
       {:exqlite, "~> 0.27"},
