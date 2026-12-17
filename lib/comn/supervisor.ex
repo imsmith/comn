@@ -13,6 +13,7 @@ defmodule Comn.Supervisor do
 
   - `Comn.EventBus` — Registry-based pub/sub (`:duplicate` keys)
   - `Comn.Events.Registry` — Registry-based event adapter (`:duplicate` keys)
+  - `Comn.Events.Telemetry` — `:telemetry` event adapter (subscriber monitors)
   - `Comn.EventLog` — Agent-backed append-only event log
   - `Comn.Presence` — Agent-backed zone-scoped actor presence
   - `Comn.Repo.Table.Ecto.Supervisor` — dynamic Ecto repos built from configuration
@@ -37,6 +38,7 @@ defmodule Comn.Supervisor do
     children = [
       {Registry, keys: :duplicate, name: Comn.EventBus},
       {Registry, keys: :duplicate, name: Comn.Events.Registry},
+      Comn.Events.Telemetry,
       Comn.EventLog,
       Comn.Presence,
       # Dynamic Ecto repos built from configuration by Comn.Repo.Table.Ecto
