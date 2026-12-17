@@ -20,6 +20,9 @@ defmodule Comn.Events.Telemetry do
 
       iex> Comn.Events.Telemetry.event_name()
       [:comn, :event]
+
+      iex> Comn.Events.Telemetry.look()
+      "Events.Telemetry — :telemetry adapter; the EventStruct is the metadata"
   """
 
   @behaviour Comn.Events
@@ -123,5 +126,8 @@ defmodule Comn.Events.Telemetry do
   def choices, do: %{actions: ["broadcast", "subscribe", "unsubscribe"]}
 
   @impl Comn
+  def act(%{action: :broadcast, event: event}), do: {:ok, broadcast(event)}
+  def act(%{action: :subscribe, topic: topic}), do: {:ok, subscribe(topic)}
+  def act(%{action: :unsubscribe, topic: topic}), do: {:ok, unsubscribe(topic)}
   def act(input), do: Comn.unknown_action(input)
 end

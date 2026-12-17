@@ -69,6 +69,7 @@ defmodule Comn.Discovery do
     Comn.EventLog,
     Comn.Events.NATS,
     Comn.Events.Registry,
+    Comn.Events.Telemetry,
     Comn.Errors,
     Comn.Contexts,
     Comn.Secrets,

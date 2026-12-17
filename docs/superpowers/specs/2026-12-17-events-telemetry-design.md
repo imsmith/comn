@@ -1,7 +1,7 @@
 # Comn.Events.Telemetry — Design
 
 **Date:** 2026-12-17
-**Status:** Approved (plan `docs/superpowers/plans/2026-12-17-events-telemetry.md`)
+**Status:** Implemented (2026-12-17; plan `docs/superpowers/plans/2026-12-17-events-telemetry.md`)
 **Repo:** `comn`
 **Out of scope:** any change to `Comn.Events.EventStruct`,
 `Comn.Errors.ErrorStruct`, `Comn.Contexts.ContextStruct`, `Comn.Errors`, or

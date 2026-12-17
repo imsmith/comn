@@ -6,6 +6,11 @@ Notable changes to comn. Newest first. Earlier history is in git.
 
 ### Added
 
+- **`Comn.Events.Telemetry`.** A `Comn.Events` backend that emits each
+  `EventStruct` as the metadata of a `[:comn, :event]` telemetry event.
+  `data` is opaque to the backend. Subscribe by topic; handlers for dead
+  subscribers are detached. `:telemetry` is now an explicit dependency.
+  Started by `Comn.Supervisor`.
 - **`Comn.Secrets.GPG`.** An OpenPGP backend that drives the system `gpg`
   binary: recipient mode (one or more keyring fingerprints), symmetric mode
   (passphrase), optional signing with a `VALIDSIG` check on unlock, armored
@@ -18,6 +23,8 @@ Notable changes to comn. Newest first. Earlier history is in git.
 
 ### Changed
 
+- Lock moved: `decimal` 3.2.0 → 3.2.1, `hpax` 1.1.0 → 1.1.1, `mint` 1.11.0 →
+  1.12.1 (`mix deps.get` resolved them; no code depends on the difference).
 - `nimble_options` lock moved from 1.1.1 to 1.2.0 (`mix deps.get` resolves it
   on every run; no code depends on the difference).
 

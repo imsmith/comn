@@ -12,12 +12,12 @@ Every module implements `@behaviour Comn` — four callbacks (`look`, `recon`, `
 |---|---|---|
 | Comn | Complete | Universal `look`/`recon`/`choices`/`act` behaviour |
 | Discovery | Complete | Runtime module indexing, type/behaviour queries |
-| Supervisor | Complete | OTP supervisor for EventBus, EventLog, Events.Registry, Presence |
+| Supervisor | Complete | OTP supervisor for EventBus, EventLog, Events.Registry, Events.Telemetry, Presence |
 | Contexts | Complete | Process-scoped request context with automatic propagation; zone-aware |
 | Zone | Complete | Structured spatial locator (`realm.region.locale`) |
 | Presence | Complete | Zone-scoped actor presence (`announce`/`who`); Agent-backed local impl |
 | Errors | Complete | Structured errors, categorization, compile-time registry with namespaced codes |
-| Events | Complete | Registry-based pub/sub, event log, NATS adapter, structured events |
+| Events | Complete | Registry-based pub/sub, event log, NATS and `:telemetry` adapters, structured events |
 | Secrets | Complete | ChaCha20-Poly1305 local encryption, HashiCorp Vault Transit, and OpenPGP via the system `gpg` |
 | Repo.Table | Complete | Key-value facade over fungible backends: ETS, Ecto |
 | Repo.File | Complete | File facade with a lifecycle state machine; backends: Local, NFS, IPFS |
@@ -47,7 +47,7 @@ defp deps do
 end
 ```
 
-The OTP application starts automatically — `Comn.Supervisor` brings up EventBus, Events.Registry, EventLog, and Presence, then discovers all registered error codes.
+The OTP application starts automatically — `Comn.Supervisor` brings up EventBus, Events.Registry, Events.Telemetry, EventLog, and Presence, then discovers all registered error codes.
 
 ### Generator
 
@@ -197,6 +197,14 @@ NATS adapter is opt-in:
 
 ```elixir
 children = [{Comn.Events.NATS, host: "nats.internal", port: 4222}]
+```
+
+The `:telemetry` adapter is always running. Every broadcast executes
+`[:comn, :event]` with the `EventStruct` as the metadata; `data` is untouched.
+
+```elixir
+:telemetry.attach("my-handler", Comn.Events.Telemetry.event_name(), &MyApp.Obs.handle/4, nil)
+Comn.Events.Telemetry.broadcast(event)
 ```
 
 ## Secrets
@@ -577,7 +585,7 @@ Errors come back as registered codes: `repo.graphs/zone_not_found`, `repo.graphs
 lib/comn/
   comn.ex                    Comn behaviour (look/recon/choices/act)
   application.ex             OTP application callback
-  supervisor.ex              OTP supervisor (EventBus, Events.Registry, EventLog, Presence)
+  supervisor.ex              OTP supervisor (EventBus, Events.Registry, Events.Telemetry, EventLog, Presence)
   discovery.ex               Runtime module discovery and indexing
   zone.ex                    Structured spatial locator (realm.region.locale)
   presence.ex                Zone-scoped actor presence behaviour + Agent backend
@@ -605,6 +613,7 @@ lib/comn/
   events/nats.ex             NATS adapter (named process, opt-in)
   events/registry.ex         Registry adapter
   events/errors.ex           Events subsystem error codes
+  events/telemetry.ex        :telemetry adapter — the EventStruct is the metadata
   events/impl/               Event protocol implementations
 
   secrets.ex                 Secrets behaviour

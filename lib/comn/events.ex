@@ -4,7 +4,7 @@ defmodule Comn.Events do
 
   Defines four callbacks — `start_link`, `broadcast`, `subscribe`,
   `unsubscribe` — that adapters implement to bridge different event
-  transports (Registry, NATS, etc.) behind a common interface.
+  transports (Registry, NATS, `:telemetry`, etc.) behind a common interface.
 
   Also implements `@behaviour Comn` for uniform introspection.
 
@@ -46,14 +46,14 @@ defmodule Comn.Events do
   def recon do
     %{
       callbacks: [:start_link, :broadcast, :subscribe, :unsubscribe],
-      adapters: [Comn.Events.NATS, Comn.EventBus, Comn.Events.Registry],
+      adapters: [Comn.Events.NATS, Comn.EventBus, Comn.Events.Registry, Comn.Events.Telemetry],
       type: :behaviour
     }
   end
 
   @impl Comn
   def choices do
-    %{adapters: ["NATS", "EventBus", "Registry"]}
+    %{adapters: ["NATS", "EventBus", "Registry", "Telemetry"]}
   end
 
   @impl Comn

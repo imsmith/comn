@@ -96,4 +96,11 @@ defmodule Comn.EventsTest do
       assert EventLog.all() == []
     end
   end
+
+  describe "Comn.Events introspection" do
+    test "recon lists the Telemetry adapter" do
+      assert Comn.Events.Telemetry in Comn.Events.recon().adapters
+      assert "Telemetry" in Comn.Events.choices().adapters
+    end
+  end
 end

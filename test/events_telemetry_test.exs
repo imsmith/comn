@@ -5,6 +5,8 @@ defmodule Comn.Events.TelemetryTest do
   alias Comn.Events.EventStruct
   alias Comn.Events.Telemetry
 
+  doctest Comn.Events.Telemetry
+
   defp attach_raw(test_pid) do
     id = {__MODULE__, test_pid, make_ref()}
 
@@ -120,6 +122,19 @@ defmodule Comn.Events.TelemetryTest do
         Process.sleep(10)
         eventually(fun, tries - 1)
       end
+    end
+  end
+
+  describe "Comn behaviour" do
+    test "act/1 broadcasts" do
+      attach_raw(self())
+      event = EventStruct.new(:test, "telemetry.act.#{System.unique_integer()}", %{})
+      assert {:ok, :ok} = Telemetry.act(%{action: :broadcast, event: event})
+      assert_receive {:raw, _, _, ^event}
+    end
+
+    test "act/1 rejects unknown actions" do
+      assert {:error, _} = Telemetry.act(%{action: :nope})
     end
   end
 end
